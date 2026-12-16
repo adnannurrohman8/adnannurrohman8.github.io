@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel statistik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- jStat: library komputasi distribusi -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jstat/1.9.6/jstat.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="atas">
+  <a class="brand" href="#atas">S'TABLE</a>
+  <div class="menu">
+    <a href="#atas">Beranda</a>
+    <a href="#tabel">Cari tabel</a>
+    <a href="#panduan">Panduan</a>
+    <a href="#tentang">Tentang</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Tabel statistik</h1>
+  <p>Cari nilai kritis distribusi Z, t, χ², F, dan Tukey secara instan, lengkap dengan kurva daerah penolakan H₀.</p>
+  <a class="tombol" href="#tabel">Mulai cari</a>
+</header>
+
+<main id="tabel">
+<h2>Cari nilai tabel</h2>
+
+<div class="kartu">
+  <label for="distribusi">Memilih tabel distribusi</label>
+  <select id="distribusi"></select>
+</div>
+
+<div class="kartu">
+  <label for="alpha">Taraf signifikansi (α)</label>
+  <input id="alpha" type="number" step="any" min="0.0001" max="0.5" value="0.05">
+</div>
+
+<!-- Kartu di bawah ini ditampilkan/disembunyikan sesuai kebutuhan distribusi -->
+<div class="kartu" id="kartu-df">
+  <label for="df" id="label-df">df (derajat bebas)</label>
+  <input id="df" type="number" step="1" min="1" value="10">
+  <p id="petunjuk" class="petunjuk hidden"></p>
+</div>
+
+<div class="kartu hidden" id="kartu-df2">
+  <label for="df2" id="label-df2">df2 (penyebut)</label>
+  <input id="df2" type="number" step="1" min="1" value="10">
+</div>
+
+<div class="kartu kecil hidden" id="kartu-bnj">
+  <label>BNJ (opsional)</label>
+  <input id="ktg" type="number" step="any" min="0" placeholder="KTG (kuadrat tengah galat)" style="margin-bottom:8px">
+  <input id="ulangan" type="number" step="1" min="1" placeholder="r (jumlah ulangan per perlakuan)">
+</div>
+
+<div class="kartu kecil" id="kartu-sisi">
+  <label for="sisi">Jenis uji</label>
+  <select id="sisi">
+    <option value="dua">Dua arah (two-tailed)</option>
+    <option value="kanan">Satu arah – kanan</option>
+    <option value="kiri">Satu arah – kiri</option>
+  </select>
+</div>
+
+<button id="cari">Cari nilai tabel</button>
+<div id="hasil" aria-live="polite"></div>
+
+<div class="kartu hidden" id="kartu-kurva" style="max-width:640px;margin-top:22px"></div>
+</main>
+
+<section id="panduan">
+  <h2>Panduan singkat</h2>
+  <div class="grid">
+    <div class="info"><h3>Z</h3><p>Dipakai saat simpangan baku populasi diketahui atau sampel besar (n ≥ 30). Tidak memerlukan df.</p></div>
+    <div class="info"><h3>t</h3><p>Dipakai saat simpangan baku populasi tidak diketahui dan sampel kecil. Satu sampel: df = n − 1.</p></div>
+    <div class="info"><h3>χ² (Chi-square)</h3><p>Untuk uji varians, kebebasan, dan kecocokan. Tabel kontingensi: df = (b − 1)(k − 1).</p></div>
+    <div class="info"><h3>F</h3><p>Untuk ANOVA dan perbandingan dua varians. df1 = db perlakuan, df2 = db galat.</p></div>
+    <div class="info"><h3>Tukey (q)</h3><p>Uji lanjut setelah ANOVA signifikan. df galat: RAL = t(r − 1), RAK = (t − 1)(r − 1). BNJ = q × √(KTG/r).</p></div>
+    <div class="info"><h3>Membaca kurva</h3><p>Area yang diarsir adalah daerah penolakan H₀ dengan luas sama dengan α. Statistik hitung yang jatuh di area itu berarti H₀ ditolak.</p></div>
+  </div>
+</section>
+
+<footer id="tentang">
+  <p>Perhitungan memakai jStat</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
